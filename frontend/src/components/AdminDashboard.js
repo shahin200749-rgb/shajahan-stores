@@ -1,9 +1,8 @@
 
 import React, { useEffect, useState, useCallback } from 'react';
+import API_URL from '../config';
 
 function AdminDashboard() {
-    const API_URL = 'http://localhost:5000/api';
-
     const [products, setProducts] = useState([]);
     const [orders, setOrders] = useState([]);
 
@@ -36,7 +35,7 @@ function AdminDashboard() {
         try {
             setLoading(true);
 
-            const response = await fetch(`${API_URL}/products`);
+            const response = await fetch(`${API_URL}/api/products`);
             const data = await response.json();
 
             if (!response.ok) {
@@ -56,7 +55,7 @@ function AdminDashboard() {
         try {
             setOrdersLoading(true);
 
-            const response = await fetch(`${API_URL}/admin/orders`, {
+            const response = await fetch(`${API_URL}/api/admin/orders`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -136,8 +135,8 @@ function AdminDashboard() {
             setSaving(true);
 
             const url = editingId
-                ? `${API_URL}/admin/products/${editingId}`
-                : `${API_URL}/admin/products`;
+                ? `${API_URL}/api/admin/products/${editingId}`
+                : `${API_URL}/api/admin/products`;
 
             const response = await fetch(url, {
                 method: editingId ? 'PUT' : 'POST',
@@ -193,7 +192,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `${API_URL}/admin/products/${productId}`,
+                `${API_URL}/api/admin/products/${productId}`,
                 {
                     method: 'DELETE',
                     headers: {
@@ -228,7 +227,7 @@ function AdminDashboard() {
     const handleStatusChange = async (orderId, newStatus) => {
         try {
             const response = await fetch(
-                `${API_URL}/admin/orders/${orderId}/status`,
+                `${API_URL}/api/admin/orders/${orderId}/status`,
                 {
                     method: 'PUT',
                     headers: {
@@ -300,7 +299,6 @@ function AdminDashboard() {
             )}
 
             {/* ADD / EDIT PRODUCT */}
-
             <div className="admin-product-form" id="admin-product-form">
 
                 <h3>
@@ -374,7 +372,6 @@ function AdminDashboard() {
             </div>
 
             {/* MANAGE PRODUCTS */}
-
             <div className="admin-product-list">
 
                 <h3>📦 Manage Products</h3>
@@ -421,7 +418,6 @@ function AdminDashboard() {
             </div>
 
             {/* MANAGE CUSTOMER ORDERS */}
-
             <div className="admin-order-section">
 
                 <h3>🛒 Manage Customer Orders</h3>

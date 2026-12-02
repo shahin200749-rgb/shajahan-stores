@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import API_URL from '../config';
 
 function Cart({ cart, removeFromCart, clearCart }) {
   const [loading, setLoading] = useState(false);
@@ -33,7 +34,7 @@ function Cart({ cart, removeFromCart, clearCart }) {
       }));
 
       const response = await fetch(
-        'http://localhost:5000/api/orders',
+        `${API_URL}/api/orders`,
         {
           method: 'POST',
           headers: {

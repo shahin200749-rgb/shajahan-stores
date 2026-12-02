@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import ProductCard from './ProductCard';
+import API_URL from '../config';
 
 function Products({ addToCart }) {
   const [products, setProducts] = useState([]);
@@ -10,7 +11,7 @@ function Products({ addToCart }) {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/products');
+        const response = await fetch(`${API_URL}/api/products`);
 
         if (!response.ok) {
           throw new Error('Failed to fetch products');

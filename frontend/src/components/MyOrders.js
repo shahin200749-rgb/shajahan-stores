@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import API_URL from '../config';
 
 function MyOrders() {
     const [orders, setOrders] = useState([]);
@@ -18,7 +19,7 @@ function MyOrders() {
 
             try {
                 const response = await fetch(
-                    'http://localhost:5000/api/my-orders',
+                    `${API_URL}/api/my-orders`,
                     {
                         method: 'GET',
                         headers: {

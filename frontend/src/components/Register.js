@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import API_URL from '../config';
 
 function Register() {
   const [name, setName] = useState('');
@@ -15,7 +16,7 @@ function Register() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/register', {
+      const response = await fetch(`${API_URL}/api/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
